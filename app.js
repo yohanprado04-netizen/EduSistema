@@ -17049,9 +17049,17 @@ function pgSAColegios() {
     <button class="btn bn" onclick="modalNuevoColegio()">＋ Nuevo Colegio</button>
   </div>
 
-  <div style="display:grid;grid-template-columns:1fr 420px;gap:20px;align-items:start">
+  <style>
+    .sa-col-grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:20px;align-items:start}
+    .sa-col-grid > *{min-width:0}
+    @media(max-width:1500px){.sa-col-grid{grid-template-columns:minmax(0,1fr)}}
+    .sa-col-acc{display:flex;gap:6px;flex-wrap:wrap;min-width:150px}
+    .sa-col-acc .btn{white-space:nowrap}
+    #saColegiosTable .tbl td{vertical-align:middle}
+  </style>
+  <div class="sa-col-grid">
     <div class="card" style="padding:0;overflow:hidden">
-      <div style="padding:16px 20px;border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:12px;background:var(--bg2)">
+      <div style="padding:16px 20px;border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--bg2)">
         <span style="font-size:14px;font-weight:700;color:var(--nv)"><i class="fas fa-clipboard-list"></i> Listado de Colegios</span>
         <div style="flex:1;display:flex;align-items:center;gap:8px;background:var(--wh);border:1.5px solid var(--bd);border-radius:8px;padding:7px 12px;margin-left:auto;max-width:260px">
           <span style="color:var(--sl3)"><i class="fas fa-magnifying-glass"></i></span>
@@ -17207,12 +17215,12 @@ function renderSAColegiosTable(lista) {
     <td style="font-size:.82rem;color:#718096">${c.nit || c.codigo || '—'}</td>
     <td>${c.admins || 0}</td><td>${c.ests || 0}</td><td>${c.profs || 0}</td>
     <td><span class="bdg ${c.activo ? 'bgr' : 'bred'}">${c.activo ? 'Activo' : 'Inactivo'}</span></td>
-    <td style="display:flex;gap:.4rem;flex-wrap:wrap">
+    <td><div class="sa-col-acc">
       <button class="btn bsm" onclick="modalEditColegio('${c.id}')"><i class="fas fa-pen"></i> Editar</button>
       <button class="btn bsm" onclick="modalAdmins('${c.id}','${c.nombre.replace(/'/g, "\\'")}')"><i class="fas fa-user"></i> Admins</button>
       <button class="btn bsm" onclick="toggleColegio('${c.id}',${!c.activo})">${c.activo ? '<i class="fas fa-lock"></i> Desactivar' : '<i class="fas fa-lock-open"></i> Activar'}</button>
       <button class="btn bsm bdan" onclick="modalEliminarColegio('${c.id}','${c.nombre.replace(/'/g, "\\'")}')"><i class="fas fa-trash"></i></button>
-    </td>
+    </div></td>
   </tr>`).join('')}</tbody></table>`;
 }
 
