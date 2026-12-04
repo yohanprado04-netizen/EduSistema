@@ -78,64 +78,95 @@
      PANTALLA DE LOGIN
 ════════════════════════════════════════ -->
 <div id="ls">
-  <div class="lgw">
-    <div class="lgh">
-      <div style="display:flex;align-items:center;gap:22px;margin-bottom:32px;align-self:flex-start">
-        <div style="flex-shrink:0;filter:drop-shadow(0 8px 24px rgba(14,165,160,.45))">
-          <svg width="120" height="120" viewBox="0 0 82 82" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="1" y="41" width="56" height="56" rx="14" transform="rotate(-45 1 41)" fill="url(#lg1)" />
-            <rect x="5" y="41" width="50" height="50" rx="11" transform="rotate(-45 5 41)" fill="url(#lg2)" opacity="0.55"/>
-            <text x="41" y="49" text-anchor="middle" dominant-baseline="middle" font-family="'Outfit',sans-serif" font-size="30" font-weight="800" fill="#ffffff" letter-spacing="-1">E</text>
-            <defs>
-              <linearGradient id="lg1" x1="0" y1="0" x2="82" y2="82" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#0ea5a0"/>
-                <stop offset="100%" stop-color="#1e40af"/>
-              </linearGradient>
-              <linearGradient id="lg2" x1="0" y1="0" x2="82" y2="82" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.25"/>
-                <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-              </linearGradient>
-            </defs>
-          </svg>
-        </div>
-        <div>
-          <h1 style="font-size:48px;font-weight:900;letter-spacing:-.5px;line-height:1.05;margin:0">EduSistema</h1>
-          <div style="font-size:13px;color:rgba(255,255,255,.5);letter-spacing:.08em;text-transform:uppercase;margin-top:4px;font-weight:500">Plataforma Académica</div>
-        </div>
+  <!-- Panel izquierdo: fotos de Quibdó -->
+  <section class="lga" aria-hidden="false">
+    <div class="lga-slides" id="lgaSlides">
+      <div class="lga-slide on" style="background-image:url('imagenes/quibdo-01.jpg')" data-t="Quibdó" data-s="Vista aérea sobre el río Atrato"></div>
+      <div class="lga-slide" style="background-image:url('imagenes/quibdo-02.jpg')" data-t="Chocó" data-s="Música y juventud del Pacífico"></div>
+      <div class="lga-slide" style="background-image:url('imagenes/quibdo-03.jpg')" data-t="Quibdó" data-s="Catedral de San Francisco de Asís"></div>
+      <div class="lga-slide" style="background-image:url('imagenes/quibdo-04.jpg')" data-t="Quibdó" data-s="Atardecer sobre la ciudad y el río"></div>
+      <div class="lga-slide" style="background-image:url('imagenes/quibdo-05.jpg')" data-t="Chocó" data-s="Colores y tradición del Pacífico"></div>
+      <div class="lga-slide" style="background-image:url('imagenes/quibdo-06.jpg')" data-t="Chocó" data-s="Cascadas y selva chocoana"></div>
+    </div>
+    <div class="lga-shade"></div>
+    <div class="lga-in">
+      <div class="lga-brand">
+        <span class="lga-logo">E</span><b>EduSistema</b>
       </div>
-      <p style="font-size:15px;color:rgba(255,255,255,.65);line-height:1.75;margin-top:16px;max-width:320px">Tu colegio en un solo lugar — calificaciones, asistencia, clases virtuales, boletines y mucho más.</p>
-      <div class="lgr">
-        <div class="lgc p">
-          <i class="fas fa-chalkboard-user" style="font-size:15px"></i>
-          <span>Profesor</span>
-        </div>
-        <div class="lgc e">
-          <i class="fas fa-graduation-cap" style="font-size:15px"></i>
-          <span>Estudiante</span>
-        </div>
+      <div class="lga-main">
+        <div class="lga-eye">Hecho en el Chocó</div>
+        <h1>Tu colegio, claro y <span>en un solo lugar</span></h1>
+        <p>Calificaciones, asistencia, clases virtuales y boletines para profesores y estudiantes, desde cualquier dispositivo.</p>
+        <ul class="lga-feat">
+          <li><i class="fas fa-clipboard-check"></i><div><b>Calificaciones y boletines</b><span>Notas por periodo y boletín en PDF.</span></div></li>
+          <li><i class="fas fa-user-check"></i><div><b>Asistencia al día</b><span>Control de asistencia por salón y materia.</span></div></li>
+          <li><i class="fas fa-video"></i><div><b>Clases virtuales</b><span>Encuentros en línea sin salir de la plataforma.</span></div></li>
+        </ul>
+      </div>
+      <div class="lga-foot">
+        <div><b id="lgaT">Quibdó</b><span id="lgaS">Vista aérea sobre el río Atrato</span></div>
+        <div class="lga-dots" id="lgaDots"></div>
       </div>
     </div>
-    <div class="lgc2">
-      <h2>Bienvenido</h2>
-      <p class="sub">Ingresa tus credenciales institucionales</p>
+  </section>
+
+  <!-- Panel derecho: formulario -->
+  <section class="lgf">
+    <div class="lgf-box">
+      <h2>Bienvenido de nuevo</h2>
+      <p class="sub">Ingresa tus credenciales institucionales.</p>
       <!-- Credencial de administrador por defecto: admin / admin123
            Cámbiala en producción desde el panel de administración. -->
       <div class="fld">
-        <label>Usuario</label>
+        <label for="liu">Usuario</label>
         <input type="text" id="liu" placeholder="nombre.usuario" autocomplete="username">
       </div>
       <div class="fld">
-        <label>Contraseña</label>
-        <input type="password" id="lip" placeholder="••••••••" autocomplete="current-password">
+        <label for="lip">Contraseña</label>
+        <div class="pw">
+          <input type="password" id="lip" placeholder="••••••••" autocomplete="current-password">
+          <button type="button" class="pw-eye" id="lipEye" aria-label="Mostrar u ocultar contraseña"><i class="far fa-eye"></i></button>
+        </div>
       </div>
       <!-- Mensaje de error de login (manejado por api-layer.js → doLogin) -->
       <div id="lierr" style="font-size:13px;color:var(--red);margin-bottom:12px;display:none;
         padding:8px 12px;background:var(--rbg);border-radius:8px;border:1px solid #fed7d7"></div>
       <!-- onclick="doLogin()" → implementado en api-layer.js, llama POST /api/auth/login -->
-      <button class="bl" onclick="doLogin()"><span>Ingresar al sistema</span><i class="fas fa-arrow-right" style="font-size:15px"></i></button>
+      <button class="bl" onclick="doLogin()"><span>Ingresar a la plataforma</span><i class="fas fa-arrow-right" style="font-size:15px"></i></button>
+      <div class="lgf-roles">
+        <span class="lgc p"><i class="fas fa-chalkboard-user"></i>Profesor</span>
+        <span class="lgc e"><i class="fas fa-graduation-cap"></i>Estudiante</span>
+      </div>
     </div>
-  </div>
+  </section>
 </div>
+
+<script>
+/* Login: carrusel de fotos de Quibdó + ojo de contraseña */
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('#lgaSlides .lga-slide'));
+  var dots=document.getElementById('lgaDots'),T=document.getElementById('lgaT'),S=document.getElementById('lgaS');
+  if(!slides.length||!dots)return;
+  var cur=0,timer=null;
+  slides.forEach(function(_,i){
+    var d=document.createElement('button');d.type='button';d.className='lga-dot'+(i?'':' on');
+    d.setAttribute('aria-label','Foto '+(i+1));
+    d.onclick=function(){go(i);play();};dots.appendChild(d);
+  });
+  function go(i){
+    slides[cur].classList.remove('on');dots.children[cur].classList.remove('on');
+    cur=i;slides[cur].classList.add('on');dots.children[cur].classList.add('on');
+    T.textContent=slides[cur].dataset.t;S.textContent=slides[cur].dataset.s;
+  }
+  function play(){clearInterval(timer);timer=setInterval(function(){go((cur+1)%slides.length);},6000);}
+  play();
+  var eye=document.getElementById('lipEye'),pw=document.getElementById('lip');
+  if(eye&&pw)eye.onclick=function(){
+    var show=pw.type==='password';pw.type=show?'text':'password';
+    eye.innerHTML='<i class="far fa-eye'+(show?'-slash':'')+'"></i>';
+  };
+})();
+</script>
 
 <!-- ════════════════════════════════════════
      APP SHELL (oculta hasta hacer login)
